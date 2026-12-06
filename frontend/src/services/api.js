@@ -19,7 +19,12 @@ async function request(path, { method = 'GET', body, auth = false, form } = {}) 
   } catch {
     throw new ApiError("Server bilan aloqa yo'q. Internetni tekshiring.", 0);
   }
-  const data = await res.json().catch(() => ({}));
+  const raw = await res.text();
+  let data = null;
+  try { data = JSON.parse(raw); } catch { /* not JSON */ }
+  if (data === null) {
+    throw new ApiError("Server javobi noto'g'ri. API manzili (VITE_API_URL) to'g'ri ekanini tekshiring.", res.status || 0);
+  }
   if (!res.ok) {
     if (res.status === 401 && auth) { setToken(null); window.dispatchEvent(new Event('uzbookstore:logout')); }
     throw new ApiError(data.error || 'Xatolik yuz berdi', res.status, data.errors);

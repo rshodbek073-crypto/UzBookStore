@@ -14,6 +14,7 @@ export function CatalogProvider({ children }) {
     setLoading(true); setError('');
     try {
       const [b, c] = await Promise.all([api.books(), api.categories()]);
+      if (!Array.isArray(b) || !Array.isArray(c)) throw new Error("Server javobi noto'g'ri");
       setBooks(b); setCategories(c);
     } catch (e) { setError(e.message); }
     finally { setLoading(false); }
