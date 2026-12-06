@@ -1,0 +1,13 @@
+# Local PostgreSQL only:  docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: uzbookstore
+    ports: ["5432:5432"]
+    volumes: [uzbookstore_pg:/var/lib/postgresql/data]
+volumes:
+  uzbookstore_pg:
